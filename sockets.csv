@@ -1,0 +1,15 @@
+element_id,family,type,room_number,room_name,elevation_mm
+310245,Socket Outlet,Double 230V,0.01,Office,300
+310246,Socket Outlet,Double 230V,0.01,Office,300
+310247,Socket Outlet,Double 230V,0.01,Office,1050
+310248,Socket Outlet,Single 230V,0.02,Toilet,1200
+310249,Socket Outlet,Double 230V,0.03,Meeting room,300
+310250,Socket Outlet,Double 230V,0.03,Meeting room,
+310251,Socket Outlet,Double 230V,0.03,Meeting room,300
+310252,Socket Outlet,Single 230V,,,300
+310253,Socket Outlet,Double 230V,0.04,Kitchen,1050
+310254,Socket Outlet,Double 230V,0.04,Kitchen,1050
+310255,Socket Outlet,Double 230V,0.04,Kitchen,1050 mm
+310256,Socket Outlet,Single 230V,0.04,Kitchen,-50
+310257,Socket Outlet,Double 230V,,,
+310258,Socket Outlet,Double 230V,0.05,Hallway,300
