@@ -1,47 +1,61 @@
 import csv
 
-sockets = []
+def main():
+    sockets = read_sockets("sockets.csv")
 
-with open("sockets.csv") as file:
-    for row in csv.DictReader(file):
-        sockets.append(row)
+    counts = count_per_room(sockets)
+    for room, count in counts.items():
+        print(f"{room}: {count}")
 
-counts = {}
-for socket in sockets:
-    room_number = socket["room_number"]
-    room_name = socket["room_name"]
+    print()
+    print("Problems:")
+    for problem in find_problems(sockets):
+        print(problem)
 
-    if room_number == "":
-        room = "No room"
-    else:
-        room = f"{room_number} {room_name}"
+def read_sockets(filename):
+    sockets = []
 
-    counts[room] = counts.get(room, 0) + 1
+    with open(filename) as file:
+        for row in csv.DictReader(file):
+            sockets.append(row)
 
-for room, count in counts.items():
-    print(f"{room}: {count}")
+    return sockets
 
-problems = []
+def count_per_room(sockets):
+    counts = {}
+    for socket in sockets:
+        room_number = socket["room_number"]
+        room_name = socket["room_name"]
 
-for socket in sockets:
-    element_id = socket["element_id"]
-    text = socket["elevation_mm"]
-
-    if socket["room_number"] == "":
-        problems.append(f"{element_id}: no room")
-
-    if text == "":
-        problems.append(f"{element_id}: no height")
-    else:
-        try:
-            height = int(text)
-        except ValueError:
-            problems.append(f"{element_id}: height is not a number: {text}")
+        if room_number == "":
+            room = "No room"
         else:
-            if height < 0:
-                problems.append(f"{element_id}: height is negative: {height}")
+            room = f"{room_number} {room_name}"
 
-print()
-print("Problems:")
-for problem in problems:
-    print(problem)
+        counts[room] = counts.get(room, 0) + 1
+    return counts
+
+def find_problems(sockets):
+    problems = []
+
+    for socket in sockets:
+        element_id = socket["element_id"]
+        text = socket["elevation_mm"]
+
+        if socket["room_number"] == "":
+            problems.append(f"{element_id}: no room")
+
+        if text == "":
+            problems.append(f"{element_id}: no height")
+        else:
+            try:
+                height = int(text)
+            except ValueError:
+                problems.append(f"{element_id}: height is not a number: {text}")
+            else:
+                if height <= 0:
+                    problems.append(f"{element_id}: height must be above 0: {height}")
+    return problems
+
+if __name__ == "__main__":
+    main()
