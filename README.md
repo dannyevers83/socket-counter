@@ -10,7 +10,8 @@ schedule exported from Revit) and reports both.
 
 - Counts the sockets per room. Sockets without a room are counted under "No room".
 - Finds sockets that need attention: no room, no mounting height, a height that
-  isn't a whole number (like `1050 mm`), or a negative height.
+  isn't a whole number (like `1050 mm`), or a height of 0 or less. A socket at
+  0 mm is always a modelling error: floor boxes are a separate family in Revit.
 - Shows the element ID with each problem, so you can find it in the model.
 
 ## Run it
@@ -32,18 +33,27 @@ No room: 2
 0.04 Kitchen: 4
 0.05 Hallway: 1
 
-problems:
+Problems:
 310250: no height
 310252: no room
 310255: height is not a number: 1050 mm
-310256: height is negative
+310256: height must be above 0: -50
 310257: no room
 310257: no height
 ```
 
+## Tests
+
+```
+pytest test_socket_counter.py
+```
+
+Nine tests with pytest, including the edge cases: two problems on one socket,
+and the boundary between 0 (not allowed) and 1 (allowed).
+
 ## Status
 
-Work in progress. Next: tests with pytest, a command-line argument for the file
+Work in progress. Next: a command-line argument for the file
 name, and writing the problems to a CSV file. See [TASKS.md](TASKS.md).
 
 Follow along on [dannyevers.xyz](https://dannyevers.xyz/#projects).
