@@ -1,7 +1,14 @@
 import csv
+import sys
 
 def main():
-    sockets = read_sockets("sockets.csv")
+    if len(sys.argv) == 2:
+        try:
+            sockets = read_sockets(sys.argv[1])
+        except FileNotFoundError:
+            sys.exit(f"File not found: {sys.argv[1]}")
+    else:
+        sys.exit("Usage: python socket_counter.py FILE.csv")
 
     counts = count_per_room(sockets)
     for room, count in counts.items():

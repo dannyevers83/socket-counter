@@ -17,11 +17,12 @@ schedule exported from Revit) and reports both.
 ## Run it
 
 ```
-python socket_counter.py
+python socket_counter.py sockets.csv
 ```
 
-It reads `sockets.csv` from the same folder. The sample data is made up and
-messy on purpose, just like real model data.
+Give the CSV file as an argument. Without one, or with a file that doesn't
+exist, it stops with a clear message. The sample data in `sockets.csv` is made
+up and messy on purpose, just like real model data.
 
 Example output:
 
@@ -53,7 +54,6 @@ and the boundary between 0 (not allowed) and 1 (allowed).
 
 ## Status
 
-Work in progress. Next: a command-line argument for the file
-name, and writing the problems to a CSV file. See [TASKS.md](TASKS.md).
+Work in progress. Next: writing the problems to a CSV file. See [TASKS.md](TASKS.md).
 
 Follow along on [dannyevers.xyz](https://dannyevers.xyz/#projects).
